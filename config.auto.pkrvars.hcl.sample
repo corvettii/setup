@@ -1,0 +1,17 @@
+cpu_architecture                       = "x86"
+cpus                                   = 2
+disk_app_partition_opt_size_gib        = 8
+disk_app_size_gib                      = 32
+disk_core_size_gib                     = 2
+disk_core_partition_boot_size_mib      = 256
+disk_ephemeral_size_gib                = 32
+disk_ephemeral_partition_swap_size_gib = 16
+disk_user_size_gib                     = 64
+disk_variable_size_gib                 = 64
+machine_name                           = "rhinoceros"
+os_installation_iso_checksum           = "ff427e1aba1d1250679305d9b4f12f6bf6afb8df8d137900da5fcb343d0de59b"
+os_installation_iso_url                = "https://bouncer.gentoo.org/fetch/root/all/releases/amd64/autobuilds/20230514T164657Z/install-amd64-minimal-20230514T164657Z.iso"
+os_installation_stage3_checksum        = "baf8bfade0a631f6a0d573f8f9d3118d195c4b4f6db6d6a02f8b03d09516098a"
+os_installation_stage3_url             = "https://bouncer.gentoo.org/fetch/root/all/releases/amd64/autobuilds/20230514T164657Z/stage3-amd64-nomultilib-openrc-20230514T164657Z.tar.xz"
+ram_size_gib                           = 4
+video_ram_size_gib                     = 1
