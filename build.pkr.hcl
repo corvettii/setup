@@ -2,13 +2,21 @@ packer {
   required_plugins {
     parallels = {
       source  = "github.com/hashicorp/parallels"
-      version = "~>1.0"
+      version = ">=1.0"
     }
   }
 }
 
 local "build_cache_dir" {
   expression = "${var.env_home}/.cache/packer"
+}
+
+local "os_installation_admin_credentials_file_local" {
+  expression = ".admin-credentials.tmp"
+}
+
+local "os_installation_admin_credentials_file_target" {
+  expression = "/mnt/gentoo/.admin-credentials.tmp"
 }
 
 local "os_installation_stage3_file_extension" {
@@ -29,6 +37,18 @@ local "os_installation_stage3_file_target" {
 
 build {
   sources = ["source.parallels-iso.gentoo"]
+
+  provisioner "shell-local" {
+    inline = [
+      "echo 'root:${local.password}' >${local.os_installation_admin_credentials_file_local}"
+    ]
+  }
+
+  provisioner "file" {
+    source      = local.os_installation_admin_credentials_file_local
+    destination = local.os_installation_admin_credentials_file_target
+    generated   = true
+  }
 
   provisioner "shell-local" {
     environment_vars = [
@@ -54,11 +74,6 @@ build {
     generated   = true
   }
 
-  provisioner "file" {
-    source      = "provisioners/targets/assets"
-    destination = "/mnt/gentoo"
-  }
-
   provisioner "shell" {
     environment_vars = [
       "OS_INSTALLATION_STAGE3_FILE=${local.os_installation_stage3_file_target}",
@@ -66,7 +81,48 @@ build {
     scripts = [
       "provisioners/targets/scripts/install-stage3-files.sh",
       "provisioners/targets/scripts/prepare-environment.sh",
-      "provisioners/targets/scripts/install-base-system.sh",
     ]
+  }
+
+  provisioner "file" {
+    source      = "provisioners/targets/assets/"
+    destination = "/mnt/gentoo/"
+  }
+
+  provisioner "shell" {
+    environment_vars = [
+      "MACHINE_NAME=${var.machine_name}",
+      "OS_INSTALLATION_ADMIN_CREDENTIALS_FILE=${local.os_installation_admin_credentials_file_target}",
+      "OS_INSTALLATION_STAGE3_FILE=${local.os_installation_stage3_file_target}",
+    ]
+    script = "provisioners/targets/scripts/install-base-system.sh"
+  }
+
+  provisioner "shell" {
+    environment_vars = [
+      "OS_INSTALLATION_ADMIN_CREDENTIALS_FILE=${local.os_installation_admin_credentials_file_target}",
+      "OS_INSTALLATION_STAGE3_FILE=${local.os_installation_stage3_file_target}",
+    ]
+    script = "provisioners/targets/scripts/clean-environment.sh"
+  }
+
+  provisioner "shell-local" {
+    inline: ["prlctl set ${var.machine_name} --device-bootorder hdd0"]
+  }
+
+  provisioner "shell" {
+    expect_disconnect: true,
+    inline: [
+      "reboot"
+    ]
+    pause_after: "60s"
+  }
+
+  provisioner "shell-local" {
+    environment_vars = [
+      "VM_NAME=${var.machine_name}",
+      "SNAPSHOT_NAME=initial",
+    ]
+    script = "provisioners/local/scripts/snapshot-vm.sh"
   }
 }
