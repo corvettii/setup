@@ -107,15 +107,13 @@ build {
   }
 
   provisioner "shell-local" {
-    inline: ["prlctl set ${var.machine_name} --device-bootorder hdd0"]
+    inline = ["prlctl set ${var.machine_name} --device-bootorder hdd0"]
   }
 
   provisioner "shell" {
-    expect_disconnect: true,
-    inline: [
-      "reboot"
-    ]
-    pause_after: "60s"
+    expect_disconnect = true
+    inline            = ["reboot"]
+    pause_after       = "60s"
   }
 
   provisioner "shell-local" {
