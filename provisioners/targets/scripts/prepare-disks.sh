@@ -8,7 +8,7 @@ echo "Preparing disk 1 (core)..."
 echo "Partitioning..."
 (printf "g\n"                                                    # create new gpt disk label
  printf "n\n1\n\n+${DISK_CORE_PARTITION_BOOT_SIZE_MIB}M\nt\n1\n" # new efi boot partition
- printf "n\n2\n\n\nt\n2\n19\n"                                   # new linux filesystem partition
+ printf "n\n2\n\n\n"                                             # new linux filesystem partition
  printf "p\nw\n"                                                 # print summary, write changes to disk
 ) | fdisk /dev/sda
 echo "Finished: Partitioning"
@@ -30,10 +30,10 @@ echo "Finished: Preparing disk 1 (core)"
 echo "Preparing disk 2 (app)..."
 
 echo "Partitioning..."
-(printf "g\n"                                              # create new gpt disk label
- printf "n\n1\n\n+${DISK_APP_PARTITION_OPT_SIZE_GIB}G\n\n" # new linux filesystem partition
- printf "n\n2\n\n\n\n"                                     # new linux filesystem partition
- printf "p\nw\n"                                           # print summary, write changes to disk
+(printf "g\n"                                            # create new gpt disk label
+ printf "n\n1\n\n+${DISK_APP_PARTITION_OPT_SIZE_GIB}G\n" # new linux filesystem partition
+ printf "n\n2\n\n\n"                                     # new linux filesystem partition
+ printf "p\nw\n"                                         # print summary, write changes to disk
 ) | fdisk /dev/sdb
 echo "Finished: Partitioning"
 
@@ -54,10 +54,10 @@ echo "Finished: Preparing disk 2 (app)"
 echo "Preparing disk 3 (ephemeral)..."
 
 echo "Partitioning..."
-(printf "g\n"                                                     # create new gpt disk label
- printf "n\n1\n\n+${DISK_EPHEMERAL_PARTITION_SWAP_SIZE_GIB}G\n\n" # new linux filesystem partition
- printf "n\n2\n\n\n\n\n"                                          # new linux filesystem partition
- printf "p\nw\n"                                                  # print summary, write changes to disk
+(printf "g\n"                                                          # create new gpt disk label
+ printf "n\n1\n\n+${DISK_EPHEMERAL_PARTITION_SWAP_SIZE_GIB}G\nt\n19\n" # new linux swap partition
+ printf "n\n2\n\n\n"                                                   # new linux filesystem partition
+ printf "p\nw\n"                                                       # print summary, write changes to disk
 ) | fdisk /dev/sdc
 echo "Finished: Partitioning"
 
@@ -76,9 +76,9 @@ echo "Finished: Preparing disk 3 (ephemeral)"
 echo "Preparing disk 4 (variable)..."
 
 echo "Partitioning..."
-(printf "g\n"          # create new gpt disk label
- printf "n\n1\n\n\n\n" # new linux filesystem partition
- printf "p\nw\n"       # print summary, write changes to disk
+(printf "g\n"        # create new gpt disk label
+ printf "n\n1\n\n\n" # new linux filesystem partition
+ printf "p\nw\n"     # print summary, write changes to disk
 ) | fdisk /dev/sdd
 echo "Finished: Partitioning"
 
@@ -99,9 +99,9 @@ echo "Finished: Preparing disk 4 (variable)"
 echo "Preparing disk 5 (user)..."
 
 echo "Partitioning..."
-(printf "g\n"          # create new gpt disk label
- printf "n\n1\n\n\n\n" # new linux filesystem partition
- printf "p\nw\n"       # print summary, write changes to disk
+(printf "g\n"        # create new gpt disk label
+ printf "n\n1\n\n\n" # new linux filesystem partition
+ printf "p\nw\n"     # print summary, write changes to disk
 ) | fdisk /dev/sde
 echo "Finished: Partitioning"
 
