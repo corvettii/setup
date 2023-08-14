@@ -46,10 +46,12 @@ source "parallels-iso" "gentoo" {
     ["set", "{{.Name}}", "--device-add", "hdd", "--size", var.disk_user_size_gib * 1024, "--split", "--online-compact", "on"],
 
     ["set", "{{.Name}}", "--auto-compress", "on"],
-    ["set", "{{.Name}}", "--undo-disks", "ask"],
+    //["set", "{{.Name}}", "--undo-disks", "ask"],
 
     //["set", "{{.Name}}", "--device-del", "net0"],
-    ["set", "{{.Name}}", "--device-add", "net", "--type", "bridged"],
+    //["set", "{{.Name}}", "--device-add", "net", "--type", "bridged"],
+    //["set", "{{.Name}}", "--device-add", "net", "--type", "shared"],
+    //["set", "{{.Name}}", "--device-set", "net0", "--type", "bridged"],
   ]
 }
 
