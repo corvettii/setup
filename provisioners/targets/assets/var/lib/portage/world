@@ -1,0 +1,7 @@
+app-admin/syslog-ng
+app-shells/bash-completion
+net-misc/dhcpcd
+sys-apps/pciutils
+sys-boot/grub
+sys-kernel/dracut
+sys-kernel/gentoo-sources
