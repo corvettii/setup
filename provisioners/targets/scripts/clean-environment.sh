@@ -3,7 +3,7 @@ set -euo pipefail
 
 echo "Cleaning environment..."
 
-creds_file="$OS_INSTALLATION_CREDS_FILE"
+admin_credentials_file="$OS_INSTALLATION_ADMIN_CREDENTIALS_FILE"
 stage3_file="$OS_INSTALLATION_STAGE3_FILE"
 
 echo "Unmounting psuedo file systems..."
@@ -18,8 +18,8 @@ echo "Removing stage3 tarball..."
 rm --verbose "$stage3_file"
 echo "Finished: Removing stage3 tarball"
 
-echo "Removing temporary credentials file..."
-rm --verbose "$creds_file"
-echo "Finished: Removing temporary credentials file"
+echo "Removing temporary admin credentials file..."
+rm --verbose "$admin_credentials_file"
+echo "Finished: Removing temporary admin credentials file"
 
 echo "Finished: Cleaning environment"
