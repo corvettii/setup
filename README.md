@@ -10,7 +10,7 @@ Personal computing environment setup automation for Ryan Corvetti
 -   Python3 (`brew install python`)
 -   Parallels Desktop Professional v18 (`brew install parallels`)
 -   Parallels Virtualization SDK - (`brew install parallels-virtualization-sdk`)
--   Packer v1
+-   Packer v1 (`brew install packer`)
 
 ### Setup
 
@@ -27,3 +27,12 @@ _After installing the required `parallels-virtualization-sdk` package, you may n
 ```
 sudo cp /Library/Python/3.8/site-packages/prlsdkapi.pth /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/
 ``
+
+## Todo
+
+-   optionally copy cacert
+-   select profile via config
+-   select alternate/additional profile(s)
+-   harden build options
+-   build emacs with custom flags
+-   refactor emacs org mode config
