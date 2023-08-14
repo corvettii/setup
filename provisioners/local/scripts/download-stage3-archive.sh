@@ -17,8 +17,8 @@ if [ ! -f "$stage3_file" ]; then
     stage3_tmp_file="$cache_dir/$stage3_orig_filename.tmp"
     echo "Saving stage3 archive to $stage3_tmp_file..."
 
-    curl --verbose --no-progress-meter --location --output "$stage3_tmp_file" "$stage3_url" \
-    && stage3_tmp_checksum=$(cat "$stage3_tmp_file" | sha256sum | cut -d' ' -f1) \
+    curl --no-progress-meter --location --output "$stage3_tmp_file" "$stage3_url" \
+    && stage3_tmp_checksum=$(cat "$stage3_tmp_file" | shasum -a 512 | cut -d' ' -f1) \
     && mv -v "$stage3_tmp_file" "$cache_dir/$stage3_tmp_checksum.$stage3_file_extension" \
     && echo "Finished: Downloading stage3 archive" \
     || (rm "$stage3_tmp_file" 2>/dev/null || true && echo "Failed: Downloading stage3 archive" >&2)
