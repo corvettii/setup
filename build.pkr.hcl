@@ -15,8 +15,12 @@ local "os_installation_admin_credentials_file_local" {
   expression = ".admin-credentials.tmp"
 }
 
+local "os_installation_admin_credentials_file_target_relative" {
+  expression = "root/.admin-credentials.tmp"
+}
+
 local "os_installation_admin_credentials_file_target" {
-  expression = "/mnt/gentoo/.admin-credentials.tmp"
+  expression = "/mnt/gentoo/${local.os_installation_admin_credentials_file_target_relative}"
 }
 
 local "os_installation_stage3_file_extension" {
@@ -37,18 +41,6 @@ local "os_installation_stage3_file_target" {
 
 build {
   sources = ["source.parallels-iso.gentoo"]
-
-  provisioner "shell-local" {
-    inline = [
-      "echo 'root:${local.password}' >${local.os_installation_admin_credentials_file_local}"
-    ]
-  }
-
-  provisioner "file" {
-    source      = local.os_installation_admin_credentials_file_local
-    destination = local.os_installation_admin_credentials_file_target
-    generated   = true
-  }
 
   provisioner "shell-local" {
     environment_vars = [
@@ -84,6 +76,20 @@ build {
     ]
   }
 
+  provisioner "shell-local" {
+    inline = [
+      "touch ${local.os_installation_admin_credentials_file_local}",
+      "chmod 0600 ${local.os_installation_admin_credentials_file_local}",
+      "echo 'root:${local.password}' >${local.os_installation_admin_credentials_file_local}"
+    ]
+  }
+
+  provisioner "file" {
+    source      = local.os_installation_admin_credentials_file_local
+    destination = local.os_installation_admin_credentials_file_target
+    generated   = true
+  }
+
   provisioner "file" {
     source      = "provisioners/targets/assets/"
     destination = "/mnt/gentoo/"
@@ -92,7 +98,7 @@ build {
   provisioner "shell" {
     environment_vars = [
       "MACHINE_NAME=${var.machine_name}",
-      "OS_INSTALLATION_ADMIN_CREDENTIALS_FILE=${local.os_installation_admin_credentials_file_target}",
+      "OS_INSTALLATION_ADMIN_CREDENTIALS_FILE=/${local.os_installation_admin_credentials_file_target_relative}",
       "OS_INSTALLATION_STAGE3_FILE=${local.os_installation_stage3_file_target}",
     ]
     script = "provisioners/targets/scripts/install-base-system.sh"
@@ -100,7 +106,7 @@ build {
 
   provisioner "shell" {
     environment_vars = [
-      "OS_INSTALLATION_ADMIN_CREDENTIALS_FILE=${local.os_installation_admin_credentials_file_target}",
+      "OS_INSTALLATION_ADMIN_CREDENTIALS_FILE=/${local.os_installation_admin_credentials_file_target_relative}",
       "OS_INSTALLATION_STAGE3_FILE=${local.os_installation_stage3_file_target}",
     ]
     script = "provisioners/targets/scripts/clean-environment.sh"
