@@ -66,14 +66,14 @@ else
     source /etc/profile
     echo "Finished: Setting timezone & locale info"
 
-    echo "Building kernel..."
-    eselect kernel set 1
-    make
-    echo "Finished: Building kernel"
-
     echo "Installing kernel..."
+    eselect kernel set 1
+    cd /usr/src/linux
+    mv --verbose ../kernel.config .config
+    make
     make modules_install
     make install
+    cd -
     echo "Finished: Installing kernel"
 
     echo "Adding initramfs boot image..."
@@ -102,9 +102,6 @@ else
     grub-install --target=arm64-efi --efi-directory=/boot
     grub-mkconfig -o /boot/grub/grub.cfg
     echo "Finished: Configuring bootloader"
-
-    echo "Entering infinite loop..."
-    while :; do sleep 10 ; echo "...infinite loop"; done
 
     echo "Finished: Installing base system"
 fi
