@@ -106,7 +106,7 @@ build {
 
   provisioner "shell" {
     environment_vars = [
-      "OS_INSTALLATION_ADMIN_CREDENTIALS_FILE=/${local.os_installation_admin_credentials_file_target_relative}",
+      "OS_INSTALLATION_ADMIN_CREDENTIALS_FILE=/${local.os_installation_admin_credentials_file_target}",
       "OS_INSTALLATION_STAGE3_FILE=${local.os_installation_stage3_file_target}",
     ]
     script = "provisioners/targets/scripts/clean-environment.sh"
