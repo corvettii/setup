@@ -99,7 +99,7 @@ else
     #echo "Finished: Configuring syslog"
 
     echo "Configuring bootloader..."
-    grub-install --target=arm64-efi --efi-directory=/boot
+    grub-install --target=arm64-efi --efi-directory=/boot --removable
     grub-mkconfig -o /boot/grub/grub.cfg
     echo "Finished: Configuring bootloader"
 
