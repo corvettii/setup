@@ -70,6 +70,14 @@ rc-update add syslog-ng default
 # need to configure syslog-ng
 #echo "Finished: Configuring syslog"
 
+echo "Configuring dbus..."
+rc-update add dbus default
+echo "Finished: Configuring dbus"
+
+echo "Configuring elogind..."
+rc-update add elogind boot
+echo "Finished: Configuring elogind"
+
 echo "Setting root password..."
 chpasswd <"$admin_credentials_file"
 echo "Finished: Setting root password"

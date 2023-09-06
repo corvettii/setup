@@ -1,7 +1,11 @@
 app-admin/syslog-ng
 app-shells/bash-completion
+app-editors/emacs
+dev-vcs/git
 net-misc/dhcpcd
 sys-apps/pciutils
 sys-boot/grub
 sys-kernel/dracut
 sys-kernel/gentoo-sources
+x11-base/xorg-drivers
+x11-base/xorg-server
