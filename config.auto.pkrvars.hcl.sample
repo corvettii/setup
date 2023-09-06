@@ -14,4 +14,6 @@ os_installation_iso_url                = "https://bouncer.gentoo.org/fetch/root/
 os_installation_stage3_checksum        = "bce59d7e737fe87101bcace7d3ffd5c38135318845a0d0a49aa5ce8583603cf9e27809e3f622462ef62d43880fc8d973ebab75c0a87d23a7794961d5e078a495"
 os_installation_stage3_url             = "https://bouncer.gentoo.org/fetch/root/all/releases/arm64/autobuilds/current-stage3-arm64-openrc/stage3-arm64-openrc-20230806T231641Z.tar.xz"
 ram_size_gib                           = 16
+user                                   = "ryan"
+user_id                                = 1000
 video_ram_size_gib                     = 1

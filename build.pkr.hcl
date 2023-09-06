@@ -100,7 +100,10 @@ build {
       "MACHINE_NAME=${var.machine_name}",
       "OS_INSTALLATION_ADMIN_CREDENTIALS_FILE=/${local.os_installation_admin_credentials_file_target_relative}",
       "OS_INSTALLATION_STAGE3_FILE=${local.os_installation_stage3_file_target}",
+      "NEW_USER=${var.user",
+      "NEW_USER_ID=${var.user_id}",
     ]
+    execute_command = "chmod +x {{ .Path }}; {{ .Vars }} chroot /mnt/gentoo {{ .Path }}"
     script = "provisioners/targets/scripts/install-base-system.sh"
   }
 
