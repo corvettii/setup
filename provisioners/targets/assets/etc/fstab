@@ -39,5 +39,4 @@
 
 tmpfs	/tmp	tmpfs	rw,nodev,nosuid,size=2G	0	0
 
-#
 /dev/cdrom	/mnt/cdrom	auto	noatuo,user,ro	0	0
