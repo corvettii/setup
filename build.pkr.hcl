@@ -119,12 +119,6 @@ build {
     inline = ["prlctl set ${var.machine_name} --device-bootorder hdd0"]
   }
 
-  provisioner "shell" {
-    expect_disconnect = true
-    inline            = ["reboot"]
-    pause_after       = "60s"
-  }
-
   provisioner "shell-local" {
     environment_vars = [
       "VM_NAME=${var.machine_name}",
