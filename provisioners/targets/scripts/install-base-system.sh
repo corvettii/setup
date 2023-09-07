@@ -32,6 +32,10 @@ emerge --update --deep --newuse @world || true
 emerge --info
 echo "Finished: Updating @world set"
 
+echo "Updating /etc configs..."
+etc-update --verbose --automode -3
+echo "Finished: Updating /etc configs"
+
 echo "Setting timezone & locale info..."
 rm /etc/localtime || true
 echo "America/New_York" > /etc/timezone
