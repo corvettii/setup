@@ -82,6 +82,11 @@ echo "Setting root password..."
 chpasswd <"$admin_credentials_file"
 echo "Finished: Setting root password"
 
+echo "Configuring sudo..."
+groupadd sudo
+echo "sudo ALL=(ALL:ALL) ALL" >> /etc/sudoers
+echo "Finished: Configuring sudo"
+
 echo "Creating main user..."
 useradd --no-create-home --groups audio,cdrom,docker,sudo,video --uid $user_id $user
 echo "Finished: Creating main user"
