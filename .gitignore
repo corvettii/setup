@@ -1,2 +1,3 @@
 /config.auto.pkrvars.hcl
 /output-*/
+/provisioners/targets/assets/usr/local/share/ca-certificates/

@@ -15,6 +15,10 @@ machine_name="${MACHINE_NAME}"
 user=${NEW_USER}
 user_id=${NEW_USER_ID}
 
+echo "Updating CA certificates"
+update-ca-certificates --verbose
+echo "Finished: Updating CA certificates"
+
 echo "Getting network ip/route info..."
 ip -details address show
 ip -details link show
