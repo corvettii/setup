@@ -10,7 +10,7 @@ cp --verbose --dereference /etc/resolv.conf /mnt/gentoo/etc/
 echo "Finished: Copying config files"
 
 echo "Creating cdrom mount point..."
-mkdir --verbose /mnt/cdrom
+mkdir --verbose /mnt/gentoo/mnt/cdrom
 echo "Finished: Creating cdrom mount point"
 
 echo "Mounting pseudo devices..."

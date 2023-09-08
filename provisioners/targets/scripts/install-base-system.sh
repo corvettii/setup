@@ -1,6 +1,13 @@
 #!/bin/sh
 set -euo pipefail
 
+if [ "$(stat -c %d:%i /)" == "$(stat -c %d:%i /proc/1/root/. 2>/dev/null)" ]; then
+    echo "Chrooting into /mnt/gentoo..."
+    cp --verbose "$0" "/mnt/gentoo/$0"
+    chroot /mnt/gentoo $0
+    echo "Finished: Chrooting into /mnt/gentoo"
+else
+
 echo "Installing base system..."
 
 admin_credentials_file="${OS_INSTALLATION_ADMIN_CREDENTIALS_FILE}"
@@ -28,8 +35,8 @@ eselect profile show
 echo "Finished: Selecting system profile"
 
 echo "Updating @world set..."
-emerge --update --deep --newuse @world || true
 emerge --info
+emerge --update --deep --newuse @world
 echo "Finished: Updating @world set"
 
 echo "Updating /etc configs..."
@@ -96,4 +103,5 @@ useradd --no-create-home --groups audio,cdrom,docker,sudo,video --uid $user_id $
 echo "Finished: Creating main user"
 
 echo "Finished: Installing base system"
+
 fi

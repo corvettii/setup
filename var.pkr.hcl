@@ -147,6 +147,24 @@ variable "ram_size_gib" {
   }
 }
 
+variable "user" {
+  description = "The username for the primary user"
+  type        = string
+  validation {
+    condition     = can(regex("^[a-z]+$", var.user))
+    error_message = "The username is required and may only contain lowercase letters."
+  }
+}
+
+variable "user_id" {
+  description = "The numeric user ID for the primary user"
+  type        = string
+  validation {
+    condition     = var.user_id > 999
+    error_message = "The user ID for the primary user is required and must be greater than 999."
+  }
+}
+
 variable "video_ram_size_gib" {
   description = "The amount of video RAM in GiB for the virtual machine."
   type        = number
