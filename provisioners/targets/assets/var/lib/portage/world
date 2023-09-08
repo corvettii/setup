@@ -13,6 +13,8 @@ sys-apps/pciutils
 sys-boot/grub
 sys-kernel/dracut
 sys-kernel/gentoo-sources
+www-client/firefox-bin
+www-client/qutebrowser
 x11-base/xorg-drivers
 x11-base/xorg-server
 x11-misc/dzen
