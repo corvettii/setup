@@ -1,3 +1,4 @@
+app-admin/stow
 app-admin/syslog-ng
 app-containers/docker
 app-containers/docker-cli
