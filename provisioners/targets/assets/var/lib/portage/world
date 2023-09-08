@@ -1,3 +1,4 @@
+app-admin/conky
 app-admin/stow
 app-admin/sudo
 app-admin/syslog-ng
@@ -14,3 +15,5 @@ sys-kernel/dracut
 sys-kernel/gentoo-sources
 x11-base/xorg-drivers
 x11-base/xorg-server
+x11-misc/dzen
+x11-misc/unclutter-xfixes
