@@ -24,7 +24,7 @@
 #       the blkid(8) command.
 
 #LABEL=boot             /boot           ext4            noauto,noatime  1 2
-#UUID=58e72203-57d1-4497-81ad-97655bd56494              /               ext4            noatime         0 1
+#UUID=58e72203-57d1-4497-81ad-97655bd56494              /              ext4            noatime         0 1
 #LABEL=swap             none            swap            sw              0 0
 #/dev/cdrom             /mnt/cdrom      auto            noauto,ro       0 0
 
@@ -39,4 +39,4 @@
 
 tmpfs	/tmp	tmpfs	rw,nodev,nosuid,size=2G	0	0
 
-/dev/cdrom	/mnt/cdrom	auto	noatuo,user,ro	0	0
+/dev/cdrom	/mnt/cdrom	auto	noauto,user,ro	0	0
