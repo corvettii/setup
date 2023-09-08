@@ -5,6 +5,7 @@ app-shells/bash-completion
 app-editors/emacs
 dev-vcs/git
 net-misc/dhcpcd
+sys-apps/etckeeper
 sys-apps/pciutils
 sys-boot/grub
 sys-kernel/dracut
