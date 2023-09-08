@@ -105,6 +105,10 @@ echo "Creating main user..."
 useradd --no-create-home --groups audio,cdrom,docker,sudo,video --uid $user_id $user
 echo "Finished: Creating main user"
 
+echo "Disabling bluetooth in inittab..."
+sed -i 's/^\(.*\sttyAMA0\s.*\)$/#\1/' /etc/inittab
+echo "Finished: Disabling bluetooth in inittab"
+
 echo "Finished: Installing base system"
 
 fi
