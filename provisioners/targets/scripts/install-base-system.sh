@@ -61,7 +61,7 @@ echo "Finished: Setting timezone & locale info"
 echo "Installing kernel..."
 eselect kernel set 1
 cd /usr/src/linux
-mv --verbose ../kernel.config .config
+cp --verbose ../kernel.config .config
 make
 make modules_install
 make install
