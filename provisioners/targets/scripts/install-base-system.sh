@@ -41,6 +41,8 @@ echo "Finished: Selecting system profile"
 echo "Updating @world set..."
 emerge --info
 emerge --update --deep --newuse @world
+emerge --depclean --deep
+eselect editor set 1  # emacs
 echo "Finished: Updating @world set"
 
 echo "Updating /etc configs..."
