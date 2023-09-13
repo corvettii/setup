@@ -104,7 +104,7 @@ groupadd sudo
 echo "Finished: Adding group sudo"
 
 echo "Creating main user..."
-useradd --no-create-home --groups audio,cdrom,docker,sudo,video --uid $user_id $user
+useradd --no-create-home --shell /bin/zsh --groups audio,cdrom,docker,sudo,video --uid $user_id $user
 echo "Finished: Creating main user"
 
 echo "Disabling bluetooth in inittab..."
