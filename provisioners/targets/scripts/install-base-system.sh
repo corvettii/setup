@@ -38,12 +38,35 @@ eselect profile set "$profile"
 eselect profile show
 echo "Finished: Selecting system profile"
 
+echo "Installing kernel sources..."
+emerge --verbose sys-kernel/gentoo-sources
+eselect kernel list
+eselect kernel set 1
+eselect kernel show
+echo "Finished: Installing kernel sources"
+
+echo "Rebuilding gcc with jit support..."
+emerge --verbose --oneshot sys-devel/gcc
+eselect gcc list
+gcc=$(eselect gcc list | tail -1 | sed -E 's/ *\[([0-9]+)\].*$/\1/')
+eselect gcc set $gcc
+source /etc/profile
+eselect gcc show
+echo "Finished: Rebuilding gcc with jit support"
+
 echo "Updating @world set..."
-emerge --info
-emerge --update --deep --newuse @world
-emerge --depclean --deep
-eselect editor set 1  # emacs
+emerge --verbose --info
+emerge --verbose --update --deep --newuse @world
+emerge --verbose --depclean --deep
 echo "Finished: Updating @world set"
+
+echo "Selecting emacs default editor..."
+eselect editor list
+emacs=$(eselect editor list | grep emacs | sed -E 's/ *\[([0-9]+)\].*$/\1/')
+eselect editor set $emacs
+source /etc/profile
+eselect editor set show
+echo "Finished: Selecting emacs default editor"
 
 echo "Updating /etc configs..."
 etc-update --verbose --automode -3
@@ -59,7 +82,6 @@ source /etc/profile
 echo "Finished: Setting timezone & locale info"
 
 echo "Installing kernel..."
-eselect kernel set 1
 cd /usr/src/linux
 cp --verbose ../kernel.config .config
 make
