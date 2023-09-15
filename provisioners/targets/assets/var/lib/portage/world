@@ -5,6 +5,7 @@ app-admin/sudo
 app-admin/syslog-ng
 app-containers/docker
 app-containers/docker-cli
+app-dicts/myspell-en
 app-shells/bash-completion
 app-shells/zsh
 app-shells/zsh-completions
