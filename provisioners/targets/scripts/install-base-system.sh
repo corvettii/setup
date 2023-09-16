@@ -65,12 +65,22 @@ eselect editor list
 emacs=$(eselect editor list | grep emacs | sed -E 's/ *\[([0-9]+)\].*$/\1/')
 eselect editor set $emacs
 source /etc/profile
-eselect editor set show
+eselect editor show
 echo "Finished: Selecting emacs default editor"
 
+echo "Backing up sudoers & sshd configs..."
+cp --verbose /etc/sudoers /etc/sudoers.bak
+cp --verbose /etc/sshd/sshd_config /etc/sshd/sshd_config.bak
+echo "Finished: Backing up sudoers & sshd configs"
+
 echo "Updating /etc configs..."
-etc-update --verbose --automode -3
+etc-update --verbose --automode -5
 echo "Finished: Updating /etc configs"
+
+echo "Restoring sudoers & sshd configs..."
+cp --verbose /etc/sudoers.bak /etc/sudoers
+cp --verbose /etc/sshd/sshd_config.bak /etc/sshd/sshd_config
+echo "Finished: Restoring sudoers & sshd configs"
 
 echo "Setting timezone & locale info..."
 rm /etc/localtime || true
@@ -81,14 +91,15 @@ env-update
 source /etc/profile
 echo "Finished: Setting timezone & locale info"
 
-echo "Installing kernel..."
+echo "Building & installing kernel..."
 cd /usr/src/linux
 cp --verbose ../kernel.config .config
+make olddefconfig
 make
 make modules_install
 make install
 cd -
-echo "Finished: Installing kernel"
+echo "Finished: Building & installing kernel"
 
 echo "Adding initramfs boot image..."
 dracut --kver=$(basename $(realpath /usr/src/linux) | sed 's/^linux-//')
