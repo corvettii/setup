@@ -5,12 +5,15 @@ app-admin/sudo
 app-admin/syslog-ng
 app-containers/docker
 app-containers/docker-cli
-app-dicts/myspell-en
+app-misc/jq
+app-misc/yq
 app-shells/bash-completion
 app-shells/zsh
 app-shells/zsh-completions
+app-text/tree
 app-editors/emacs
 dev-db/mysql
+dev-lang/php
 dev-lang/python
 dev-lang/rust
 dev-lang/typescript
@@ -18,6 +21,7 @@ dev-vcs/git
 media-sound/alsa-utils
 media-tv/v4l-utils
 media-video/mplayer
+net-analyzer/iftop
 net-libs/nodejs
 net-misc/dhcpcd
 sys-apps/etckeeper
@@ -26,7 +30,9 @@ sys-apps/yarn
 sys-boot/grub
 sys-kernel/dracut
 sys-kernel/gentoo-sources
+sys-process/htop
 sys-process/parallel
+www-client/chromium
 www-client/firefox
 www-client/qutebrowser
 x11-apps/xrandr
