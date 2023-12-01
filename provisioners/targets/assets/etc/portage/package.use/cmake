@@ -1,1 +1,1 @@
-dev-util/cmake -emacs
+dev-util/cmake -emacs -gui
