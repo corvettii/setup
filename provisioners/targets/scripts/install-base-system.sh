@@ -56,7 +56,7 @@ echo "Finished: Rebuilding gcc with jit support"
 
 echo "Updating @world set..."
 emerge --verbose --info
-emerge --verbose --update --deep --newuse @world
+emerge --verbose --tree --update --deep --newuse @world
 emerge --verbose --depclean --deep
 echo "Finished: Updating @world set"
 
