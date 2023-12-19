@@ -19,7 +19,6 @@ dev-lang/rust
 dev-lang/typescript
 dev-vcs/git
 media-sound/alsa-utils
-media-tv/v4l-utils
 media-video/mplayer
 net-analyzer/iftop
 net-libs/nodejs
