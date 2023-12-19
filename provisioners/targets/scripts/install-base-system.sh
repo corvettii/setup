@@ -102,7 +102,7 @@ cd -
 echo "Finished: Building & installing kernel"
 
 echo "Adding initramfs boot image..."
-dracut --kver=$(basename $(realpath /usr/src/linux) | sed 's/^linux-//')
+dracut --verbose --force --kver=$(basename $(realpath /usr/src/linux) | sed 's/^linux-//')
 echo "Finished: Adding initramfs boot image"
 
 echo "Configuring bootloader..."
