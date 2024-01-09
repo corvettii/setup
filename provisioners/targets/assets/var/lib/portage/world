@@ -17,6 +17,7 @@ dev-lang/php
 dev-lang/python
 dev-lang/rust
 dev-lang/typescript
+dev-util/github-cli
 dev-vcs/git
 media-sound/alsa-utils
 media-video/mplayer
