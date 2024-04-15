@@ -19,6 +19,7 @@ dev-lang/rust
 dev-lang/typescript
 dev-util/github-cli
 dev-vcs/git
+media-gfx/graphviz
 media-sound/alsa-utils
 media-video/mplayer
 net-analyzer/iftop
@@ -40,3 +41,4 @@ x11-base/xorg-drivers
 x11-base/xorg-server
 x11-misc/dzen
 x11-misc/unclutter-xfixes
+x11-misc/xsel
