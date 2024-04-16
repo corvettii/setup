@@ -31,10 +31,10 @@
 /dev/sda2	/	ext4	noatime	0	1
 /dev/sda1	/boot	vfat	defaults,noatime	0	2
 /dev/sdb1	/opt	ext4	noatime	0	2
-/dev/sdb2	/usr	ext4	noatime	0	1
+/dev/sdb2	/usr	ext4	noatime	0	2
 /dev/sdc1	none	swap	sw	0	0
 /dev/sdd1	/var	ext4	noatime	0	2
-/dev/sdc2	/var/tmp	ext4	noatime	0	3
+/dev/sdc2	/var/tmp	ext4	noatime	0	2
 /dev/sde1	/home	ext4	noatime	0	2
 
 tmpfs	/tmp	tmpfs	rw,nodev,nosuid,size=2G	0	0
