@@ -33,7 +33,7 @@ echo "Finished: Merging files via rsync"
 
 echo "Selecting system profile..."
 eselect profile list
-profile=$(eselect profile list | grep '] \+default/linux/arm64/[1-9][0-9]\+\.[0-9]\+ (stable)' | sed -E 's/ *\[([0-9]+)\].*$/\1/')
+profile=$(eselect profile list | grep '] \+default/linux/arm64/[1-9][0-9]\+\.[0-9]\+ (stable)' | sed -E 's/ *\[([0-9]+)\].*$/\1/' | tail -1)
 eselect profile set "$profile"
 eselect profile show
 echo "Finished: Selecting system profile"
