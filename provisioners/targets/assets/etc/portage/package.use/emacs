@@ -1,1 +1,1 @@
-app-editors/emacs dynamic-loading jit json libxml2 xwidgets
+app-editors/emacs dynamic-loading inotify jit json libxml2 threads tree-sitter xwidgets

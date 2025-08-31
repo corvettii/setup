@@ -5,12 +5,20 @@ local "password" {
 
 source "parallels-iso" "gentoo" {
   boot_command = [
+    "<down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up>",
+    "<down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up>",
+    "<down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up>",
+    "<down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up>",
+    "<down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up>",
+    "<down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up>",
+    "<down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up>",
+    "<down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up><down><up>",
     "c",
     "linux /boot/gentoo dosshd passwd='${local.password}' looptype=squashfs loop=/image.squashfs cdroot<enter>",
     "initrd /boot/gentoo.igz<enter>",
     "boot<enter>"
   ]
-  boot_wait            = "5s"
+  boot_wait            = "1s"
   cpus                 = var.cpus
   disk_size            = var.disk_core_size_gib * 1024
   guest_os_type        = "linux"

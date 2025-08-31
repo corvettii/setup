@@ -1,10 +1,12 @@
 app-admin/awscli-bin
 app-admin/conky
+app-admin/pwgen
 app-admin/stow
 app-admin/sudo
 app-admin/syslog-ng
 app-containers/docker
 app-containers/docker-cli
+app-dicts/aspell-en
 app-misc/jq
 app-misc/yq
 app-shells/bash-completion
@@ -13,6 +15,7 @@ app-shells/zsh-completions
 app-text/tree
 app-editors/emacs
 dev-db/mysql
+dev-lang/clojure
 dev-lang/php
 dev-lang/python
 dev-lang/rust
@@ -23,6 +26,8 @@ media-gfx/graphviz
 media-sound/alsa-utils
 media-video/mplayer
 net-analyzer/iftop
+net-analyzer/tcpdump
+net-dns/bind-tools
 net-libs/nodejs
 net-misc/dhcpcd
 sys-apps/etckeeper

@@ -11,6 +11,7 @@ Personal computing environment setup automation for Ryan Corvetti
 -   Parallels Desktop Professional v18 (`brew install parallels`)
 -   Parallels Virtualization SDK - (`brew install parallels-virtualization-sdk`)
 -   Packer v1 (`brew install packer`)
+-   GnuPG v2 (`brew install gpg`)
 
 ### Setup
 
